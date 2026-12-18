@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 112">
+<defs>
+<linearGradient id="back" x2=".2" y2="1"><stop stop-color="#beb7ff"/><stop offset="1" stop-color="#9083fa"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#9684ff"/><stop offset=".9" stop-color="#553ee4"/></linearGradient>
+<linearGradient id="glass" x2=".8" y2="1"><stop stop-color="white" stop-opacity=".45"/><stop offset="1" stop-color="white" stop-opacity=".05"/></linearGradient>
+<filter id="blur" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<ellipse cx="89" cy="97" rx="52" ry="5" fill="#3921a5" filter="url(#blur)" opacity=".16"/>
+<g transform="rotate(-14 70 49)"><rect x="31" y="17" width="87" height="62" rx="11" fill="url(#back)"/><path stroke="#efecff" stroke-width="5" stroke-dasharray="7 6" d="M40 26h71M40 70h71"/></g>
+<g transform="rotate(9 100 60)"><rect x="53" y="27" width="93" height="66" rx="12" fill="#4c34ca"/><rect x="53" y="24" width="93" height="66" rx="12" fill="url(#card)" stroke="#eeeaff" stroke-width="1.5"/><rect x="60" y="31" width="79" height="52" rx="7" fill="url(#glass)" stroke="#fff" stroke-opacity=".22"/><path d="M92 47q0-4 4-2l17 10q4 2 0 5L96 70q-4 2-4-2Z" fill="white"/></g>
+<path fill="#9c91f5" d="M152 8q1 10 9 10-8 1-9 10-1-9-9-10 8-1 9-10M23 63q1 8 7 8-6 1-7 8-1-7-7-8 6-1 7-8"/><circle cx="14" cy="43" r="3" fill="#c2b9ff"/></svg>

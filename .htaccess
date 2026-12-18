@@ -1,0 +1,5 @@
+# Serve only public/ through a dedicated virtual host.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?!public(?:/|$)) - [F,L,NC]
+</IfModule>

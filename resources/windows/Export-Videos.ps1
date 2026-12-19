@@ -116,7 +116,7 @@ function Save-CloudVideo($Entry) {
     $size = [long]$Entry.Size
     $segments = $path.Split('/')
     if ($segments.Count -ne 5 -or $segments[0] -notmatch '^\d{4}-\d\d-\d\d$' -or
-        $segments[2] -notmatch '^Тур [1-9]\d*$' -or $segments[3] -notmatch '^[a-zA-Z0-9]{1,64}$' -or
+        $segments[2] -notmatch '^Тур [1-9]\d*$' -or $segments[3] -notmatch '^[a-zA-Z0-9_]{1,64}$' -or
         $segments[4] -notmatch '^.+ \[[a-z0-9]{12}\]\.(mp4|mov|m4v|mkv|avi|webm|mts|m2ts|mpeg|mpg|ts|wmv|3gp|flv)$' -or $size -lt 1) {
         throw "Неизвестный формат имени, объект сохранён в S3 — $path"
     }

@@ -63,7 +63,7 @@ class AssignmentImport
                         continue;
                     }
                     if (! preg_match(VideoPath::SITE_LOGIN, $login)) {
-                        $this->invalid("Строка $index. Проверьте логин. Разрешены латинские буквы и цифры.");
+                        $this->invalid("Строка $index. Проверьте логин. Разрешены латинские буквы, цифры и подчёркивание.");
                     }
                     $names[strtolower($login)] = $login;
                 }

@@ -7,6 +7,8 @@
 /public/js/filament
 /public/storage
 /storage/*.key
+initial-2026-2027.key
+/database/seeders/initial-2026-2027.json
 /storage/pail
 /vendor
 .env

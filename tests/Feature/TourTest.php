@@ -10,6 +10,7 @@ use App\Models\Subject;
 use App\Models\Tour;
 use App\Models\User;
 use App\Services\TourSchedule;
+use Database\Seeders\InitialSchedule2026;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\ValidationException;
@@ -90,15 +91,16 @@ class TourTest extends TestCase
 
     public function test_sample_and_export_round_trip_all_profiles(): void
     {
+        $this->seed(InitialSchedule2026::class);
         $schedule = app(TourSchedule::class);
         $file = new UploadedFile(public_path('calendar-2026-2027.xlsx'), 'sample.xlsx', null, null, true);
-        $this->assertSame(54, $schedule->replace($file, 2026));
-        $this->assertSame(28, Tour::distinct()->count('subject_id'));
+        $this->assertSame(60, $schedule->replace($file, 2026));
+        $this->assertSame(31, Tour::distinct()->count('subject_id'));
         $this->assertSame(4, Tour::where('held_on', '2027-01-25')->where('round', 3)->count());
         $this->assertSame(2, Tour::where('held_on', '2027-02-09')->where('round', 2)->count());
         $download = $this->get('/excel/tours')->assertDownload('tours.xlsx');
         $export = UploadedFile::fake()->createWithContent('export.xlsx', $download->streamedContent());
-        $this->assertSame(54, $schedule->replace($export, 2026));
+        $this->assertSame(60, $schedule->replace($export, 2026));
     }
 
     public function test_invalid_dates_and_unknown_subjects_keep_schedule(): void

@@ -37,7 +37,7 @@ class UserResource extends Resource
     {
         return $schema->components([
             TextInput::make('name')->label('Название площадки')->required()->maxLength(200),
-            TextInput::make('login')->label('Логин')->required()->maxLength(64)->helperText('Латинские буквы и цифры')->regex(VideoPath::SITE_LOGIN)->unique(ignoreRecord: true),
+            TextInput::make('login')->label('Логин')->required()->maxLength(64)->helperText('Латинские буквы, цифры и подчёркивание')->regex(VideoPath::SITE_LOGIN)->unique(ignoreRecord: true),
             TextInput::make('password')->label('Пароль')->password()->revealable()->minLength(8)->maxLength(72)->required(fn (string $operation): bool => $operation === 'create')->dehydrated(fn (?string $state): bool => filled($state))->afterStateHydrated(fn (TextInput $component) => $component->state(null)),
         ]);
     }

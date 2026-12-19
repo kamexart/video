@@ -55,7 +55,7 @@ class UserImport
                         continue;
                     }
                     if (! preg_match(VideoPath::SITE_LOGIN, $login) || $name === '' || mb_strlen($name) > 200 || ! mb_check_encoding($name, 'UTF-8') || strlen($password) > 72 || mb_strlen($password) < 8 || str_contains($password, "\0")) {
-                        $this->invalid("Строка $index. Проверьте логин, пароль и название площадки. В логине разрешены латинские буквы и цифры.");
+                        $this->invalid("Строка $index. Проверьте логин, пароль и название площадки. В логине разрешены латинские буквы, цифры и подчёркивание.");
                     }
                     if (isset($users[$login])) {
                         $this->invalid("Строка $index. Логин повторяется.");

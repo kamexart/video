@@ -9,7 +9,7 @@ use Illuminate\Validation\ValidationException;
 
 final class VideoPath
 {
-    public const SITE_LOGIN = '/^(?!(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$)[a-z0-9]{1,64}$/iD';
+    public const SITE_LOGIN = '/^(?!(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$)[a-z0-9_]{1,64}$/iD';
 
     public static function key(Tour $tour, User $site, string $filename): string
     {
